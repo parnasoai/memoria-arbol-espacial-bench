@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Memoria en Arbol Espacial 2D vs 3D · Escaparate de Poesia & PARNASO AI</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; }
+  header { padding: 12px 22px; background: #161b22; border-bottom: 1px solid #30363d; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sub { font-size: 12px; color: #8b949e; margin-top: 3px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; height: calc(100vh - 68px); }
+  .pane { position: relative; border-right: 1px solid #30363d; display: flex; flex-direction: column; }
+  .pane-title { padding: 10px 16px; font-size: 12.5px; background: #12171e; border-bottom: 1px solid #21262d; color: #8b949e; }
+  canvas { flex: 1; width: 100%; height: 100%; cursor: grab; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Benchmark de Memoria en Arbol Espacial (2D vs 3D) / Spatial Tree Memory Benchmark</h1>
+    <div class="sub">Arbol primario inspirado en el historico de la poesia en vivo de <a href="https://escaparatedepoesia.net" target="_blank" rel="noopener">Escaparate de Poesia</a> · Investigación abierta de <a href="https://parnasoai.org" target="_blank" rel="noopener">PARNASO AI</a></div>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:#facc15"></i>PUNTA_ABIERTA (r=1.00 corona / crown)</span>
+    <span><i class="dot" style="background:#22c55e"></i>ACTIVO (r=0.72 / r=0.10 eje / axis)</span>
+    <span><i class="dot" style="background:#8b949e"></i>SUPERADO (r=0.34)</span>
+    <span><i class="dot" style="background:#ef4444"></i>REVOCADO (r=0.34)</span>
+    <span><i class="dot" style="background:#a855f7"></i>DENEGADO (r=0.34)</span>
+  </div>
+</header>
+<div class="grid">
+  <div class="pane">
+    <div class="pane-title">C1/C3 · Jerarquia Plana 2D Reingold-Tilford (x_hoja, y_profundidad) — Solape de puntas abiertas con hojas revocadas mas profundas / 2D Planar Overlap</div>
+    <canvas id="cv2d"></canvas>
+  </div>
+  <div class="pane">
+    <div class="pane-title">C2/C4 · Variedad Cilindrica 3D (r_corona, theta_rama, z_revision, RGB) — Arrastra para rotar / Drag to rotate 3D manifold</div>
+    <canvas id="cv3d"></canvas>
+  </div>
+</div>
+<script>
+const COLORS = {
+  PUNTA_ABIERTA: "#facc15",
+  ACTIVO: "#22c55e",
+  SUPERADO: "#8b949e",
+  REVOCADO: "#ef4444",
+  DENEGADO: "#a855f7"
+};
+function buildDemoScene() {
+  const nodes = [];
+  const edges = [];
+  nodes.push({id:"ESC", x2:0.5, y2:0.06, r:0.05, th:0, z:0.06, st:"ACTIVO"});
+  nodes.push({id:"PRIM_OK", x2:0.92, y2:0.22, r:0.10, th:0.4, z:0.20, st:"ACTIVO"});
+  edges.push(["ESC","PRIM_OK","tree"]);
+  const M = 5;
+  for (let b=0; b<M; b++) {
+    const thB = (2*Math.PI*b)/M;
+    const xB = 0.10 + 0.18*b;
+    const rId = "R"+b;
+    nodes.push({id:rId, x2:xB, y2:0.26, r:0.52, th:thB, z:0.25, st:"ACTIVO"});
+    edges.push(["ESC", rId, "tree"]);
+    const gId = "G"+b;
+    nodes.push({id:gId, x2:xB+0.02, y2:0.50, r:0.70, th:thB+0.05, z:0.45, st:"ACTIVO"});
+    edges.push([rId, gId, "tree"]);
+    for (let k=0; k<5; k++) {
+      const st = (k===0 || (k===3 && b%2===0)) ? "PUNTA_ABIERTA" : (k===1 ? "REVOCADO" : (k===2 ? "SUPERADO" : (b===1 && k===4 ? "DENEGADO" : "ACTIVO")));
+      const rVal = st==="PUNTA_ABIERTA" ? 1.0 : (st==="ACTIVO" ? 0.72 : 0.34);
+      const yVal = k%2===0 ? 0.66 : 0.88;
+      const zVal = Math.min(0.96, 0.72*yVal + 0.06*k);
+      const lId = "L_"+b+"_"+k;
+      const par = k%2===0 ? rId : gId;
+      nodes.push({id:lId, x2:xB - 0.05 + 0.025*k, y2:yVal, r:rVal, th:thB - 0.12 + 0.06*k, z:zVal, st:st});
+      edges.push([par, lId, "tree"]);
+      if (k===0 && b<3) edges.push([lId, "PRIM_OK", "dep"]);
+    }
+  }
+  return {nodes, edges};
+}
+const scene = buildDemoScene();
+const byId = Object.fromEntries(scene.nodes.map(n => [n.id, n]));
+const c2 = document.getElementById("cv2d"), c3 = document.getElementById("cv3d");
+let yaw = 0.65, pitch = 0.38, dragging = false, lx = 0, ly = 0;
+c3.addEventListener("mousedown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener("mouseup", () => dragging = false);
+window.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lx) * 0.01;
+  pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.clientY - ly) * 0.01));
+  lx = e.clientX; ly = e.clientY;
+  draw();
+});
+function resize() {
+  for (const cv of [c2, c3]) { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }
+  draw();
+}
+function draw2D() {
+  const ctx = c2.getContext("2d");
+  const W = c2.width, H = c2.height;
+  ctx.clearRect(0, 0, W, H);
+  for (const [u, v, kind] of scene.edges) {
+    const a = byId[u], b = byId[v];
+    ctx.beginPath();
+    ctx.strokeStyle = kind==="dep" ? "rgba(56,189,248,0.35)" : "rgba(139,148,158,0.35)";
+    ctx.setLineDash(kind==="dep" ? [4,4] : []);
+    ctx.moveTo(40 + a.x2*(W-80), 30 + a.y2*(H-60));
+    ctx.lineTo(40 + b.x2*(W-80), 30 + b.y2*(H-60));
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for (const n of scene.nodes) {
+    ctx.beginPath();
+    ctx.fillStyle = COLORS[n.st];
+    ctx.arc(40 + n.x2*(W-80), 30 + n.y2*(H-60), n.st==="PUNTA_ABIERTA" ? 6 : 4.5, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+function proj3D(n, W, H) {
+  const x = n.r * Math.cos(n.th), y = n.r * Math.sin(n.th), z = (n.z - 0.5) * 1.3;
+  const x1 = x*Math.cos(yaw) - y*Math.sin(yaw);
+  const y1 = x*Math.sin(yaw) + y*Math.cos(yaw);
+  const y2 = y1*Math.cos(pitch) - z*Math.sin(pitch);
+  const z2 = y1*Math.sin(pitch) + z*Math.cos(pitch);
+  const scale = Math.min(W, H) * 0.36 * (2.4 / (2.4 + y2*0.45));
+  return {sx: W/2 + x1*scale, sy: H/2 - z2*scale, depth: y2};
+}
+function draw3D() {
+  const ctx = c3.getContext("2d");
+  const W = c3.width, H = c3.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.beginPath();
+  ctx.strokeStyle = "rgba(250,204,21,0.18)";
+  for (let i=0; i<=64; i++) {
+    const a = (2*Math.PI*i)/64;
+    const p = proj3D({r:1.0, th:a, z:0.65}, W, H);
+    if (i===0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+  }
+  ctx.stroke();
+  for (const [u, v, kind] of scene.edges) {
+    const a = proj3D(byId[u], W, H), b = proj3D(byId[v], W, H);
+    ctx.beginPath();
+    ctx.strokeStyle = kind==="dep" ? "rgba(56,189,248,0.50)" : "rgba(139,148,158,0.35)";
+    ctx.setLineDash(kind==="dep" ? [4,4] : []);
+    ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  const pts = scene.nodes.map(n => ({n, p: proj3D(n, W, H)})).sort((a,b) => b.p.depth - a.p.depth);
+  for (const {n, p} of pts) {
+    ctx.beginPath();
+    ctx.fillStyle = COLORS[n.st];
+    ctx.arc(p.sx, p.sy, n.st==="PUNTA_ABIERTA" ? 6.5 : 4.8, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+function draw() { draw2D(); draw3D(); }
+window.addEventListener("resize", resize);
+resize();
+</script>
+</body>
+</html>
