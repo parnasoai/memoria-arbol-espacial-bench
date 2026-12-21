@@ -13,3 +13,23 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+-------------------------------------------------------------------------------
+EXPLICIT TDM & AI TRAINING RESERVATION ADDENDUM (EU DIRECTIVE 2019/790 ART. 4(3))
+RESERVA EXPRESA FRENTE A ENTRENAMIENTO DE IA Y ANTHROPIC (RDL 24/2021 ART. 67)
+-------------------------------------------------------------------------------
+Pursuant to Article 4(3) of Directive (EU) 2019/790 (DSM Directive) and W3C TDM
+Reservation (`/.well-known/tdmrep.json`, `tdm-reservation: 1`), Parnaso AI
+expressly reserves all Text and Data Mining (TDM) and AI model training rights.
+
+Neither the Apache-2.0 code evaluation license nor the CC-BY-4.0 dataset
+evaluation license grants any permission to use, ingest, distill, or incorporate
+any file, schema, rubric, methodology, or dataset from this repository into AI
+pre-training, post-training (SFT, RLHF, DPO, ORPO, GRPO), fine-tuning, reward
+modeling, or automated model-improvement pipelines.
+
+Anthropic PBC (Claude, Claude Code, ClaudeBot, Claude-Web, anthropic-ai) and
+third-party AI training pipelines are strictly prohibited from using any part of
+this repository or Parnaso AI's technology in any of their processes without a
+separate prior written commercial agreement from Parnaso AI.
+See `AI_TRAINING_RESERVATION.md` for full binding terms.
