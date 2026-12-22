@@ -48,7 +48,7 @@
 
   <!-- Banda critica de solapamiento en 2D -->
   <rect x="68" y="264" width="420" height="70" rx="3" class="band-warn"/>
-  <text x="78" y="278" class="mono" style="fill:#9E3F22; font-weight:700; font-size:9.8px;">Banda solapada en y_2D: puntas abiertas mezcladas con hojas revocadas/superadas</text>
+  <rect x="76" y="268" width="404" height="15" rx="2" fill="#F8ECE6" fill-opacity="0.92"/><text x="82" y="279" class="mono" style="fill:#9E3F22; font-weight:700; font-size:9.3px;">Banda solapada en y_2D: puntas abiertas junto a hojas revocadas y superadas</text>
 
   <!-- Aristas 2D -->
   <!-- Raiz (256, 170) a tres ramas y un recurso lateral -->
