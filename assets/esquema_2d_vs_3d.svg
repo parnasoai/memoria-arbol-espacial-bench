@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 480" width="1040" height="480" role="img" aria-label="Comparación entre jerarquía arbórea plana en 2D y disposición cilíndrico-genealógica en 3D">
+  <defs>
+    <style>
+      .bg { fill: #FAF8F4; stroke: #DDD2C4; stroke-width: 1.5; }
+      .panel { fill: #F5F0E8; stroke: #E0D5C7; stroke-width: 1; }
+      .kicker { font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; font-weight: 700; fill: #9E3F22; letter-spacing: 0.06em; }
+      .title { font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; font-size: 15.5px; font-weight: 700; fill: #1D1B19; }
+      .sub { font-family: Georgia, 'Times New Roman', serif; font-size: 12px; font-style: italic; fill: #574F47; }
+      .card-h { font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1D1B19; }
+      .card-s { font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 11px; fill: #5B534B; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; fill: #463F39; }
+      .mono-b { font-family: Consolas, 'Courier New', monospace; font-size: 10.5px; font-weight: 700; fill: #1D1B19; }
+      .lbl { font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 10.5px; fill: #3A342E; }
+      .edge { stroke: #B7ABA0; stroke-width: 1.35; fill: none; }
+      .dep { stroke: #1E7E48; stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+      .band-warn { fill: #F3DFD6; fill-opacity: 0.62; stroke: #D59B84; stroke-width: 1; stroke-dasharray: 4 3; }
+      .ring-outer { fill: none; stroke: #D97706; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .ring-mid { fill: none; stroke: #23864E; stroke-width: 1.25; stroke-opacity: 0.65; }
+      .ring-inner { fill: #EFE9E0; fill-opacity: 0.65; stroke: #9D8F80; stroke-width: 1.2; stroke-dasharray: 3 3; }
+      .ring-core { fill: #E3F2E8; stroke: #1E7E48; stroke-width: 1.3; }
+      .sector { stroke: #D8CEC0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Marco editorial exterior -->
+  <rect x="2" y="2" width="1036" height="476" rx="6" class="bg"/>
+  <line x1="2" y1="4" x2="1038" y2="4" stroke="#C4512D" stroke-width="3.5"/>
+
+  <!-- Cabecera superior -->
+  <text x="28" y="28" class="kicker">PARNASO AI · MEMORIA-ARBOL-ESPACIAL-BENCH (DISEÑO FACTORIAL 2x2+1 · 375.428 PARÁMETROS)</text>
+  <text x="28" y="49" class="title">Por qué la proyección plana 2D solapa estados y la disposición cilíndrica 3D separa vigencia y frontera</text>
+  <text x="28" y="67" class="sub">Comparación bajo idénticos operadores de navegación y límite de observación (K_CAP = 12 nodos por paso, 0 jueces subjetivos)</text>
+
+  <!-- ================= PANEL IZQUIERDO: 2D ================= -->
+  <rect x="26" y="82" width="480" height="336" rx="4" class="panel"/>
+  <line x1="26" y1="83" x2="506" y2="83" stroke="#8C7D6E" stroke-width="2.5"/>
+  <text x="42" y="104" class="kicker" style="fill:#6E6053;">CONDICIONES C1 / C3 · PROYECCIÓN PLANA REINGOLD-TILFORD</text>
+  <text x="42" y="122" class="card-h">A. Jerarquía arbórea plana en 2D (x_rama, y_profundidad)</text>
+  <text x="42" y="138" class="card-s">La coordenada vertical mezcla profundidad estructural con antigüedad y revocaciones.</text>
+
+  <!-- Eje lateral y_2D -->
+  <line x1="54" y1="158" x2="54" y2="352" stroke="#9B8E80" stroke-width="1.1"/>
+  <polygon points="54,356 50.5,349 57.5,349" fill="#9B8E80"/>
+  <text x="44" y="154" class="mono">y_2D</text>
+  <text x="34" y="176" class="mono">0,1</text>
+  <text x="34" y="230" class="mono">0,5</text>
+  <text x="34" y="294" class="mono">0,8</text>
+
+  <!-- Banda critica de solapamiento en 2D -->
+  <rect x="68" y="264" width="420" height="70" rx="3" class="band-warn"/>
+  <text x="78" y="278" class="mono" style="fill:#9E3F22; font-weight:700; font-size:9.8px;">Banda solapada en y_2D: puntas abiertas mezcladas con hojas revocadas/superadas</text>
+
+  <!-- Aristas 2D -->
+  <!-- Raiz (256, 170) a tres ramas y un recurso lateral -->
+  <line x1="248" y1="170" x2="128" y2="218" class="edge"/>
+  <line x1="248" y1="170" x2="248" y2="218" class="edge"/>
+  <line x1="248" y1="170" x2="368" y2="218" class="edge"/>
+  <line x1="248" y1="170" x2="452" y2="218" class="edge"/>
+
+  <!-- Rama 1: punta abierta directa en la banda y=292 -->
+  <line x1="128" y1="218" x2="102" y2="298" class="edge"/>
+  <line x1="128" y1="218" x2="154" y2="250" class="edge"/>
+  <line x1="154" y1="250" x2="154" y2="298" class="edge"/>
+
+  <!-- Rama 2: subgrupo intermedio cuyas hojas revocadas/superadas caen en y=292 -->
+  <line x1="248" y1="218" x2="222" y2="252" class="edge"/>
+  <line x1="222" y1="252" x2="204" y2="298" class="edge"/>
+  <line x1="222" y1="252" x2="244" y2="298" class="edge"/>
+  <line x1="248" y1="218" x2="284" y2="298" class="edge"/>
+
+  <!-- Rama 3: cadena de revisiones y denegado en y=292 -->
+  <line x1="368" y1="218" x2="342" y2="252" class="edge"/>
+  <line x1="342" y1="252" x2="334" y2="298" class="edge"/>
+  <line x1="342" y1="252" x2="372" y2="298" class="edge"/>
+  <line x1="368" y1="218" x2="412" y2="298" class="edge"/>
+
+  <!-- Dependencia transversal lejana (cruza todo el plano 2D) -->
+  <path d="M 102 327 Q 305 376 452 226" class="dep"/>
+  <path d="M 284 327 Q 388 358 452 226" class="dep"/>
+  <text x="168" y="371" class="mono" style="fill:#1E7E48;">Dependencia transversal lejana a través del plano x_2D</text>
+
+  <!-- Nodos 2D -->
+  <circle cx="248" cy="170" r="7.5" fill="#23864E" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="260" y="173" class="mono-b">Escena raíz</text>
+
+  <circle cx="128" cy="218" r="6.5" fill="#23864E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="86" y="213" class="lbl">Rama 1</text>
+  <circle cx="248" cy="218" r="6.5" fill="#23864E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="257" y="216" class="lbl">Rama 2</text>
+  <circle cx="368" cy="218" r="6.5" fill="#23864E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="377" y="216" class="lbl">Rama 3</text>
+  <circle cx="452" cy="218" r="7" fill="#1E7E48" stroke="#124D2C" stroke-width="1.5"/>
+  <text x="415" y="204" class="mono" style="fill:#1E7E48; font-weight:700;">Recurso</text>
+
+  <!-- Subnodos y=252 -->
+  <circle cx="154" cy="250" r="5.5" fill="#7A7F87"/>
+  <circle cx="222" cy="252" r="5.5" fill="#23864E"/>
+  <circle cx="342" cy="252" r="5.5" fill="#7A7F87"/>
+
+  <!-- Fila solapada y=292 (mezcla todos los estados en la misma cota!) -->
+  <circle cx="102" cy="298" r="7" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="154" cy="298" r="6.5" fill="#C23B2B" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="204" cy="298" r="6.5" fill="#7A7F87" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="244" cy="298" r="6.5" fill="#C23B2B" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="284" cy="298" r="7" fill="#D97706" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="334" cy="298" r="6.5" fill="#7A7F87" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="372" cy="298" r="7" fill="#23864E" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="412" cy="298" r="6.5" fill="#6D3B8E" stroke="#FFFFFF" stroke-width="1.3"/>
+  <text x="86" y="322" class="mono">abierta</text>
+  <text x="139" y="322" class="mono">revoc.</text>
+  <text x="191" y="322" class="mono">super.</text>
+  <text x="233" y="322" class="mono">revoc.</text>
+  <text x="271" y="322" class="mono">abierta</text>
+  <text x="322" y="322" class="mono">v1/v2</text>
+  <text x="364" y="322" class="mono">v3 ok</text>
+  <text x="401" y="322" class="mono">deneg.</text>
+
+  <text x="42" y="398" class="card-s" style="fill:#6E3824;">Resultado C3 (5 op.): <tspan font-weight="700">75,8 %</tspan> en Tree-A · <tspan font-weight="700">50,8 %</tspan> en transferencia zero-shot a Tree-B</text>
+
+
+  <!-- ================= PANEL DERECHO: 3D ================= -->
+  <rect x="534" y="82" width="480" height="336" rx="4" class="panel"/>
+  <line x1="534" y1="83" x2="1014" y2="83" stroke="#C4512D" stroke-width="2.5"/>
+  <text x="550" y="104" class="kicker">CONDICIONES C2 / C4 · COORDENADAS CILÍNDRICAS (r, cos θ, sin θ, z, RGB)</text>
+  <text x="550" y="122" class="card-h">B. Disposición cilíndrico-genealógica en 3D</text>
+  <text x="550" y="138" class="card-s">El radio r desacopla vigencia operativa, recursos centrales y puntas abiertas por sector θ.</text>
+
+  <!-- Vista en planta de los 3 anillos radiales (centro cx=716, cy=264) -->
+  <!-- Sectores angulares theta -->
+  <line x1="716" y1="154" x2="716" y2="374" class="sector"/>
+  <line x1="606" y1="264" x2="826" y2="264" class="sector"/>
+  <line x1="638" y1="186" x2="794" y2="342" class="sector"/>
+
+  <!-- Corona exterior r = 1,00 (radio 104px) -->
+  <circle cx="716" cy="264" r="104" class="ring-outer"/>
+  <!-- Anillo intermedio r = 0,72 (radio 74px) -->
+  <circle cx="716" cy="264" r="74" class="ring-mid"/>
+  <!-- Anillo interior retraido r = 0,34 (radio 42px) -->
+  <circle cx="716" cy="264" r="42" class="ring-inner"/>
+  <!-- Eje central r = 0,10 (radio 16px) -->
+  <circle cx="716" cy="264" r="16" class="ring-core"/>
+
+  <!-- Aristas radiales y dependencias al eje central -->
+  <line x1="716" y1="264" x2="768" y2="212" class="edge"/>
+  <line x1="768" y1="212" x2="790" y2="190" class="edge"/>
+  <line x1="716" y1="264" x2="663" y2="211" class="edge"/>
+  <line x1="663" y1="211" x2="642" y2="190" class="edge"/>
+  <line x1="716" y1="264" x2="650" y2="298" class="edge"/>
+  <line x1="650" y1="298" x2="623" y2="311" class="edge"/>
+  <line x1="716" y1="264" x2="780" y2="300" class="edge"/>
+
+  <!-- Dependencias equidistantes al recurso troncal en r=0,10 -->
+  <line x1="790" y1="190" x2="716" y2="264" class="dep"/>
+  <line x1="642" y1="190" x2="716" y2="264" class="dep"/>
+  <line x1="623" y1="311" x2="716" y2="264" class="dep"/>
+
+  <!-- Nodo central r=0,10 (Recurso compartido ACTIVO) -->
+  <circle cx="716" cy="264" r="7.5" fill="#1E7E48" stroke="#124D2C" stroke-width="1.5"/>
+
+  <!-- Nodos en anillo retraido r=0,34 (REVOCADO / SUPERADO / DENEGADO) -->
+  <circle cx="745" cy="235" r="6" fill="#C23B2B" stroke="#FFFFFF" stroke-width="1.2"/>
+  <circle cx="686" cy="238" r="6" fill="#7A7F87" stroke="#FFFFFF" stroke-width="1.2"/>
+  <circle cx="690" cy="296" r="6" fill="#C23B2B" stroke="#FFFFFF" stroke-width="1.2"/>
+  <circle cx="748" cy="298" r="6" fill="#6D3B8E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <circle cx="716" cy="222" r="5.5" fill="#7A7F87" stroke="#FFFFFF" stroke-width="1.2"/>
+
+  <!-- Nodos en anillo intermedio r=0,72 (ACTIVO vigente) -->
+  <circle cx="768" cy="212" r="6.8" fill="#23864E" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="663" cy="211" r="6.8" fill="#23864E" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="650" cy="298" r="6.8" fill="#23864E" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="780" cy="300" r="6.8" fill="#23864E" stroke="#FFFFFF" stroke-width="1.3"/>
+  <circle cx="716" cy="190" r="6.8" fill="#23864E" stroke="#FFFFFF" stroke-width="1.3"/>
+
+  <!-- Nodos en corona exterior r=1,00 (PUNTA_ABIERTA despejada) -->
+  <circle cx="790" cy="190" r="7.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="642" cy="190" r="7.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="623" cy="311" r="7.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="756" cy="360" r="7.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/>
+
+  <!-- Etiquetas angulares -->
+  <text x="802" y="185" class="mono">θ₁</text>
+  <text x="618" y="185" class="mono">θ₂</text>
+  <text x="598" y="315" class="mono">θ₃</text>
+  <text x="768" y="366" class="mono">θ₄</text>
+
+  <!-- Columna derecha del panel 3D: llamada de radios + eje axial z de revisiones -->
+  <rect x="844" y="156" width="154" height="214" rx="3" fill="#FAF7F2" stroke="#DFD4C6"/>
+  <text x="854" y="174" class="mono-b" style="fill:#9E3F22;">Capas radiales (r)</text>
+  <text x="854" y="192" class="mono">r = 1,00  Corona abierta</text>
+  <text x="854" y="208" class="mono">r = 0,72  Activo de rama</text>
+  <text x="854" y="224" class="mono">r = 0,34  Retraído/revoc.</text>
+  <text x="854" y="240" class="mono">r = 0,10  Eje compartido</text>
+
+  <line x1="854" y1="254" x2="988" y2="254" stroke="#E3D9CC"/>
+  <text x="854" y="271" class="mono-b" style="fill:#1D1B19;">Cota axial z (revisión)</text>
+
+  <!-- Mini-eje vertical z: v1 -> v2 -> v3 vigente -->
+  <line x1="870" y1="352" x2="870" y2="284" stroke="#7E7266" stroke-width="1.3"/>
+  <polygon points="870,280 866.5,287 873.5,287" fill="#7E7266"/>
+  <circle cx="870" cy="342" r="5" fill="#7A7F87"/>
+  <text x="883" y="345" class="mono">v1 superado</text>
+  <circle cx="870" cy="320" r="5" fill="#7A7F87"/>
+  <text x="883" y="323" class="mono">v2 superado</text>
+  <circle cx="870" cy="298" r="6" fill="#23864E" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="883" y="301" class="mono-b" style="fill:#1E7E48;">v3 vigente</text>
+
+  <text x="550" y="398" class="card-s" style="fill:#1E5E3A;">Resultado C4 (5 op.): <tspan font-weight="700">93,8 %</tspan> en Tree-A · <tspan font-weight="700">82,5 %</tspan> en Tree-B (<tspan font-weight="700">+31,7 pp</tspan> · <tspan font-weight="700">-28,8 %</tspan> tokens)</text>
+
+  <!-- ================= LEYENDA INFERIOR DE ESTADOS ================= -->
+  <rect x="26" y="428" width="988" height="36" rx="3" fill="#F2ECE2" stroke="#DFD2C2"/>
+  <circle cx="48" cy="446" r="6" fill="#D97706"/>
+  <text x="60" y="450" class="mono-b">PUNTA_ABIERTA (r=1,00)</text>
+
+  <circle cx="228" cy="446" r="6" fill="#23864E"/>
+  <text x="240" y="450" class="mono-b">ACTIVO (r=0,72 / eje 0,10)</text>
+
+  <circle cx="436" cy="446" r="6" fill="#7A7F87"/>
+  <text x="448" y="450" class="mono-b">SUPERADO (r=0,34)</text>
+
+  <circle cx="598" cy="446" r="6" fill="#C23B2B"/>
+  <text x="610" y="450" class="mono-b">REVOCADO (r=0,34)</text>
+
+  <circle cx="760" cy="446" r="6" fill="#6D3B8E"/>
+  <text x="772" y="450" class="mono-b">DENEGADO / SIN PERMISO (r=0,34)</text>
+</svg>

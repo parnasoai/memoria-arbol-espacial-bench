@@ -6,6 +6,8 @@ Reproducible public benchmark evaluating how structural and spatial memory organ
 
 > **Idioma / Language:** [1. Español](#1-español) | [2. English](#2-english)
 
+![Comparación entre jerarquía arbórea plana en 2D y disposición cilíndrico-genealógica en 3D](assets/esquema_2d_vs_3d.svg)
+
 ---
 
 ## 1. Español
@@ -129,6 +131,8 @@ memoria-arbol-espacial-bench/
 ├── LICENSE
 ├── AI_TRAINING_RESERVATION.md
 ├── README.md
+├── assets/
+│   └── esquema_2d_vs_3d.svg  # Esquema comparativo 2D frente a 3D / 2D vs 3D diagram
 ├── METHODOLOGY.md
 ├── src/
 │   ├── environments.py       # Motores deterministas Flat/2D/3D con autotests / Deterministic engines
