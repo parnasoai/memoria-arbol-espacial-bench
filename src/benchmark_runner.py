@@ -891,7 +891,7 @@ def calificar_contra_oraculo_propio(
     predicciones: Sequence[Mapping[str, Any]],
     oraculo: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Evaluador determinista exacto (misma formula que `evaluar.py` de Astra Memoria + incertidumbre
+    """Evaluador determinista exacto (evaluación exacta de conjuntos, estado de vigencia e incertidumbre
     agrupada por las 20 escenas) para `Arbol-B` y `Arbol-A-Sintetico-Publico`.
     """
     real = {str(q["query_id"]): q for q in oraculo}
